@@ -1,0 +1,50 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="www.alzahlof.com">
+    <uses-feature android:name="android.software.leanback" android:required="true" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <application android:theme="@style/AppTheme" android:label="Alzahlof - Home Screen"
+        android:icon="@drawable/brand_icon" android:banner="@drawable/tv_banner" android:usesCleartextTraffic="false">
+        <activity android:name=".MainActivity" android:label="Alzahlof - Home Screen" android:icon="@drawable/brand_icon" android:exported="true" android:launchMode="singleTask" android:screenOrientation="landscape"
+            android:configChanges="orientation|screenSize|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <service android:name=".PrayerDreamService" android:exported="true"
+            android:label="Alzahlof - Screensaver" android:icon="@drawable/brand_icon"
+            android:permission="android.permission.BIND_DREAM_SERVICE">
+            <intent-filter><action android:name="android.service.dreams.DreamService" /></intent-filter>
+            <meta-data android:name="android.service.dream" android:resource="@xml/dream_info" />
+        </service>
+        <service android:name=".AdhanPlaybackService" android:exported="false" />
+        <receiver android:name=".AdhanAlarmReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="www.alzahlof.com.ADHAN.Fajr" />
+                <action android:name="www.alzahlof.com.ADHAN.Dhuhr" />
+                <action android:name="www.alzahlof.com.ADHAN.Asr" />
+                <action android:name="www.alzahlof.com.ADHAN.Maghrib" />
+                <action android:name="www.alzahlof.com.ADHAN.Isha" />
+            </intent-filter>
+            <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED" /></intent-filter>
+        </receiver>
+        <receiver android:name=".ReleaseUpdateReceiver" android:exported="false">
+            <intent-filter><action android:name="www.alzahlof.com.CHECK_RELEASE_UPDATE" /></intent-filter>
+        </receiver>
+        <receiver android:name=".ReleaseUpdateBootReceiver" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED" /></intent-filter>
+        </receiver>
+    </application>
+</manifest>

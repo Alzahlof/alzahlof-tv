@@ -1,0 +1,3 @@
+Bundled Adhan recordings: Makkah (Ali Ibn Ahmad Mala), Madinah (Al-Haram Al-Madani), and Al-Aqsa (Jerusalem).
+Source: https://github.com/Kiwifu/adhan-mp3
+The source repository describes the collection as free for Islamic apps, prayer-time software, and personal use.

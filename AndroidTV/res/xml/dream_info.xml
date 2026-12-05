@@ -1,0 +1,3 @@
+<dream xmlns:android="http://schemas.android.com/apk/res/android"
+    android:settingsActivity="www.alzahlof.com.MainActivity"
+    android:previewImage="@drawable/brand_icon" />

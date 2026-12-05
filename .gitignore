@@ -1,0 +1,4 @@
+*.idsig
+check-*.png
+current-screen.png
+*.log
