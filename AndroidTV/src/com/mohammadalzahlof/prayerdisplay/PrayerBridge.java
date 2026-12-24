@@ -14,6 +14,7 @@ import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.provider.Settings;
 import android.util.Base64;
+import android.util.Log;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebView;
 import org.json.JSONObject;
@@ -38,6 +39,7 @@ import java.util.regex.Pattern;
 
 public final class PrayerBridge {
     private static final String SOURCE = "https://masjidbox.com/prayer-times/masjid-annur";
+    private static final String BROWSER_USER_AGENT = "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36";
     private static final String[] NAMES = {"Fajr","Shuruq","Dhuhr","Asr","Maghrib","Isha"};
     private final Context context;
     private final WebView web;
@@ -68,9 +70,13 @@ public final class PrayerBridge {
         worker.execute(() -> {
             try {
                 HttpURLConnection connection = (HttpURLConnection)new URL(SOURCE).openConnection();
-                connection.setRequestProperty("User-Agent", "Mozilla/5.0 (compatible; PrayerDisplay/1.0)");
+                connection.setRequestProperty("User-Agent", BROWSER_USER_AGENT);
+                connection.setRequestProperty("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8");
+                connection.setRequestProperty("Accept-Language", "en-NZ,en;q=0.9");
                 connection.setConnectTimeout(15000);
                 connection.setReadTimeout(15000);
+                int status = connection.getResponseCode();
+                if (status != HttpURLConnection.HTTP_OK) throw new Exception("Masjidbox returned HTTP " + status);
                 InputStream input = connection.getInputStream();
                 ByteArrayOutputStream output = new ByteArrayOutputStream();
                 byte[] buffer = new byte[8192]; int count;
@@ -101,7 +107,9 @@ public final class PrayerBridge {
                     if (web != null) web.post(() -> web.evaluateJavascript(
                             "window.onPrayerData && window.onPrayerData(" + payload + ")", null));
                 }
-            } catch (Exception ignored) { }
+            } catch (Exception error) {
+                Log.w("PrayerBridge", "Masjidbox prayer refresh failed: " + error.getMessage());
+            }
         });
     }
 
@@ -269,7 +277,8 @@ public final class PrayerBridge {
     }
     private String fetchText(String address) throws Exception {
         HttpURLConnection connection=(HttpURLConnection)new URL(address).openConnection();
-        connection.setRequestProperty("User-Agent","Mozilla/5.0 (compatible; PrayerDisplay/1.0)");
+        connection.setRequestProperty("User-Agent",BROWSER_USER_AGENT);
+        connection.setRequestProperty("Accept","application/json,text/plain,*/*");
         connection.setConnectTimeout(15000);connection.setReadTimeout(20000);
         InputStream input=connection.getInputStream();ByteArrayOutputStream output=new ByteArrayOutputStream();
         byte[] buffer=new byte[8192];int count;while((count=input.read(buffer))>0&&output.size()<5_000_000)output.write(buffer,0,count);

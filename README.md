@@ -22,7 +22,7 @@ Prayer times depend on the Masjidbox page being reachable and keeping a compatib
 
 Download the latest `PrayerDisplay-AndroidTV.apk` from the repository's **Releases** page. The APK is intended for Sony TVs running Android TV or Google TV; it will not install on Sony televisions that use a different TV operating system.
 
-The first public release includes update notifications. TVs that already have an older APK must install this release once manually; older versions do not contain the update checker.
+This release includes update notifications. TVs running an earlier build may need to install this release manually once to get the corrected Masjidbox connection and update checker.
 
 ## Install on the TV
 
@@ -62,11 +62,11 @@ AI assistants such as ChatGPT or Codex can explain the steps, help find the TV I
 
 ## Version and package
 
-- Version: **1.1** (version code 2)
+- Version: **1** (Android version code 4)
 - Android package: `www.alzahlof.com`
 - Minimum Android version: Android 6.0 (API 23)
 
-For future updates, publish a GitHub Release with a higher version tag (for example, `v1.2`) and attach `PrayerDisplay-AndroidTV.apk`. TVs running this version compare the release tag with their installed app version and notify once for each newer release. The TV needs internet access; update checks use GitHub's public Releases API.
+For future updates, publish a GitHub Release with a higher version tag (for example, `v2`) and attach `PrayerDisplay-AndroidTV.apk`. TVs running this version compare the release tag with their installed app version and notify once for each newer release. The TV needs internet access; update checks use GitHub's public Releases API.
 
 ## Credits
 
