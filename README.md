@@ -62,7 +62,7 @@ AI assistants such as ChatGPT or Codex can explain the steps, help find the TV I
 
 ## Version and package
 
-- Version: **1** (Android version code 4)
+- Version: **1** (Android version code 5)
 - Android package: `www.alzahlof.com`
 - Minimum Android version: Android 6.0 (API 23)
 

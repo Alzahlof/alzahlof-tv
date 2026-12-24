@@ -24,7 +24,7 @@ New-Item -ItemType Directory -Force $classes | Out-Null
 
 & $aapt2 compile --dir (Join-Path $appRoot "res") -o $compiledRes
 if ($LASTEXITCODE -ne 0) { throw "Android resource compilation failed." }
-& $aapt2 link -o $base --manifest (Join-Path $appRoot "AndroidManifest.xml") -I $androidJar --min-sdk-version 23 --target-sdk-version 28 --version-code 4 --version-name 1 --java $generated -A (Join-Path $appRoot "assets") $compiledRes
+& $aapt2 link -o $base --manifest (Join-Path $appRoot "AndroidManifest.xml") -I $androidJar --min-sdk-version 23 --target-sdk-version 28 --version-code 5 --version-name 1 --java $generated -A (Join-Path $appRoot "assets") $compiledRes
 if ($LASTEXITCODE -ne 0) { throw "Android package linking failed." }
 $javaSources = Get-ChildItem (Join-Path $appRoot "src") -Filter "*.java" -Recurse | ForEach-Object { $_.FullName }
 & $javac -source 8 -target 8 -classpath $androidJar -d $classes $javaSources
